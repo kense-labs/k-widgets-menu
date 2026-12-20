@@ -1,7 +1,7 @@
 namespace widgets_menu;
 
 import std;
-import .internal.core;
+import .internal.widgets_menu_core;
 
 struct MenuState {
     open:        bool = true,
@@ -29,7 +29,7 @@ fn invoke_item(m: MenuState&, item_id: i64, item_disabled: bool, is_separator: b
     if !m.open {
         return InvokeResult { ok: false, rc: 1, .. };
     }
-    if !core::is_valid_item_id(item_id, m.item_count) {
+    if !widgets_menu_core::is_valid_item_id(item_id, m.item_count) {
         return InvokeResult { ok: false, rc: 2, .. };
     }
     if item_disabled || is_separator {

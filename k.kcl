@@ -1,6 +1,6 @@
 package {
     name = "widgets_menu"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1225 K 多级菜单 (用户界面 / 通用控件)"

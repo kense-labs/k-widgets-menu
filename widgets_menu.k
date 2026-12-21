@@ -17,7 +17,7 @@ struct InvokeResult {
     emitted:     bool = false,
 }
 
-fn menu_diagnostic(rc: i64) -> const u8[:] {
+inline fn menu_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "menu_closed"; }
     if rc == 2 { return "item_out_of_range"; }
@@ -25,7 +25,7 @@ fn menu_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn invoke_item(m: MenuState&, item_id: i64, item_disabled: bool, is_separator: bool, has_submenu: bool) -> InvokeResult {
+inline fn invoke_item(m: MenuState&, item_id: i64, item_disabled: bool, is_separator: bool, has_submenu: bool) -> InvokeResult {
     if !m.open {
         return InvokeResult { ok: false, rc: 1, .. };
     }
